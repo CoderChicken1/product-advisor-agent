@@ -1,93 +1,47 @@
-"""Cac retriever de so sanh.
+"""Cac retriever dem so sanh trong eval.
 
-Baseline-0 la BM25 thuan Python - chay duoc ngay, khong can Postgres
-hay model embedding. Muc dich: co mot con so TRUOC khi lam bat ky toi
-uu nao. Khong co baseline thi "cai thien 30%" la cau noi suong.
-
-Cac retriever sau (vector, hybrid, rerank) cam vao cung giao dien
-`search(query, k) -> list[chunk_id]`, nen bang so lieu so sanh duoc
-theo tung cot.
-
-Ghi chu ve tieng Viet: tach tu bang khoang trang cho ra AM TIET chu
-khong phai TU ("máy giặt" -> "máy", "giặt"). Nen co them bigram am
-tiet, neu khong "máy giặt" va "máy lạnh" trong nhu nhau mot nua.
+Ban cai dat that nam o src/app/retrieval/. File nay chi boc lai de eval
+goi, de khong co hai duong code khac nhau giua eval va runtime.
 """
 
-from __future__ import annotations
+from pathlib import Path
 
-import math
-import re
-import unicodedata
-from collections import Counter
-from dataclasses import dataclass
+from app.catalog import InMemoryCatalog
+from app.retrieval.chunking import Chunk
+from app.retrieval.lexical import BM25NoBigram, BM25Retriever, Doc, tokenize
+from app.retrieval.manual_search import ManualIndex
 
-_PUNCT = re.compile(r"[^\w\s]", re.UNICODE)
+__all__ = ["BM25Retriever", "BM25NoBigram", "Doc", "tokenize", "build"]
 
-
-def tokenize(text: str, bigrams: bool = True) -> list[str]:
-    text = unicodedata.normalize("NFC", text.lower())
-    text = _PUNCT.sub(" ", text)
-    units = [t for t in text.split() if t]
-    if not bigrams:
-        return units
-    return units + [f"{a}_{b}" for a, b in zip(units, units[1:])]
+_ROOT = Path(__file__).resolve().parent.parent
 
 
-@dataclass
-class Doc:
-    doc_id: str
-    text: str
+def _brands() -> list[str]:
+    cat = InMemoryCatalog.from_csv(_ROOT / "data" / "raw" / "products.csv")
+    return cat.brands()
 
 
-class BM25Retriever:
-    """Okapi BM25. k1/b dung mac dinh pho bien, khong tune theo eval set.
+class ScopedBM25:
+    """BM25 + thu hep theo nganh hang/thuong hieu doan tu cau hoi."""
 
-    Tune sieu tham so tren chinh tap danh gia la tu lua: diem len nhung
-    chi vi thuoc bai, khong phai vi tim kiem tot hon.
-    """
+    name = "bm25+scope"
 
-    name = "bm25"
-
-    def __init__(self, docs: list[Doc], k1: float = 1.5, b: float = 0.75,
-                 bigrams: bool = True) -> None:
-        self.k1, self.b, self.bigrams = k1, b, bigrams
-        self.doc_ids = [d.doc_id for d in docs]
-        self.tokens = [tokenize(d.text, bigrams) for d in docs]
-        self.lengths = [len(t) for t in self.tokens]
-        self.avg_len = sum(self.lengths) / len(self.lengths) if self.lengths else 0.0
-        self.tf = [Counter(t) for t in self.tokens]
-
-        df: Counter[str] = Counter()
-        for toks in self.tokens:
-            df.update(set(toks))
-        n = len(docs)
-        self.idf = {
-            term: math.log(1 + (n - freq + 0.5) / (freq + 0.5))
-            for term, freq in df.items()
-        }
+    def __init__(self, chunks: list[Chunk]) -> None:
+        self._index = ManualIndex(chunks, brands=_brands())
 
     def search(self, query: str, k: int = 10) -> list[str]:
-        q_terms = tokenize(query, self.bigrams)
-        scores: list[tuple[float, int]] = []
-        for i, tf in enumerate(self.tf):
-            score = 0.0
-            dl = self.lengths[i]
-            for term in q_terms:
-                freq = tf.get(term)
-                if not freq:
-                    continue
-                denom = freq + self.k1 * (1 - self.b + self.b * dl / self.avg_len)
-                score += self.idf.get(term, 0.0) * freq * (self.k1 + 1) / denom
-            if score > 0:
-                scores.append((score, i))
-        scores.sort(key=lambda x: (-x[0], x[1]))
-        return [self.doc_ids[i] for _, i in scores[:k]]
+        return [h.chunk_id for h in self._index.search(query, k=k, auto_scope=True)]
 
 
-class BM25NoBigram(BM25Retriever):
-    """BM25 chi dung am tiet don - de do xem bigram giup duoc bao nhieu."""
+def build(name: str, chunks: list[Chunk]):
+    docs = [Doc(c.chunk_id, c.text) for c in chunks]
+    if name == "bm25":
+        return BM25Retriever(docs)
+    if name == "bm25-unigram":
+        return BM25NoBigram(docs)
+    if name == "bm25+scope":
+        return ScopedBM25(chunks)
+    raise KeyError(name)
 
-    name = "bm25-unigram"
 
-    def __init__(self, docs: list[Doc]) -> None:
-        super().__init__(docs, bigrams=False)
+NAMES = ["bm25-unigram", "bm25", "bm25+scope"]

@@ -32,13 +32,12 @@ from evals.metrics import (  # noqa: E402
     reciprocal_rank,
     summarize,
 )
-from evals.retrievers import BM25NoBigram, BM25Retriever, Doc  # noqa: E402
+from evals.retrievers import NAMES, build  # noqa: E402
 
 DATASET = ROOT / "evals" / "dataset" / "eval_v1.jsonl"
 REPORTS = ROOT / "evals" / "reports"
 KS = (1, 3, 5, 10)
 
-RETRIEVERS = {"bm25": BM25Retriever, "bm25-unigram": BM25NoBigram}
 
 
 def git_rev() -> str:
@@ -94,14 +93,14 @@ def main() -> None:
     manual_qs = [q for q in questions if q["type"] == "manual"]
 
     chunks = load_all_chunks(ROOT / "data" / "raw" / "manuals")
-    docs = [Doc(c.chunk_id, c.text) for c in chunks]
+    docs = chunks
 
-    names = [args.only] if args.only else list(RETRIEVERS)
+    names = [args.only] if args.only else list(NAMES)
     results = {}
     for name in names:
-        if name not in RETRIEVERS:
-            raise SystemExit(f"Khong co retriever '{name}'. Co: {', '.join(RETRIEVERS)}")
-        results[name] = evaluate(RETRIEVERS[name](docs), manual_qs)
+        if name not in NAMES:
+            raise SystemExit(f"Khong co retriever '{name}'. Co: {', '.join(NAMES)}")
+        results[name] = evaluate(build(name, chunks), manual_qs)
 
     # ---- in bang ----
     print(f"\nEval set: {len(questions)} câu ({len(manual_qs)} câu truy hồi tài liệu)")
@@ -130,16 +129,27 @@ def main() -> None:
         if d in any_res["by_difficulty"]:
             print(f"    {d}: {any_res['by_difficulty'][d]['n']} câu")
 
-    # ---- cau sai nang nhat ----
-    first = next(iter(results.values()))
-    misses = [r for r in first["per_question"] if r["hit@5"] == 0.0]
+    # ---- cau sai cua retriever TOT NHAT (theo MRR) ----
+    best_name = max(results, key=lambda n: results[n]["overall"]["mrr"])
+    best = results[best_name]
+    misses = [r for r in best["per_question"] if r["hit@5"] == 0.0]
+    near = [r for r in best["per_question"] if r["hit@5"] > 0 and r["hit@1"] == 0.0]
+    print(f"\nPhân tích lỗi của retriever tốt nhất: {best_name}")
+    if near:
+        print(f"  {len(near)} câu đúng trong top-5 nhưng sai vị trí 1 "
+              f"(rerank sửa được nhóm này)")
     if misses:
-        print(f"\n{len(misses)}/{len(manual_qs)} câu KHÔNG lấy được đáp án trong top-5:")
+        print(f"  {len(misses)}/{len(manual_qs)} câu KHÔNG lấy được đáp án trong top-5:")
         for r in misses[:8]:
             q = next(x for x in manual_qs if x["id"] == r["id"])
             print(f"    {r['id']} [{r['difficulty']}] {q['question'][:62]}")
             print(f"           cần: {r['gt'][0]}")
             print(f"           lấy: {r['top1']}")
+    for r in near[:6]:
+        q = next(x for x in manual_qs if x["id"] == r["id"])
+        print(f"    ~ {r['id']} [{r['difficulty']}] {q['question'][:58]}")
+        print(f"           cần: {r['gt'][0]}")
+        print(f"           lấy: {r['top1']}  (MRR {r['mrr']:.2f})")
 
     # ---- luu bao cao ----
     REPORTS.mkdir(parents=True, exist_ok=True)

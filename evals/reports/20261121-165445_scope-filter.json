@@ -1,13 +1,1084 @@
 {
-  "label": "baseline-lexical",
-  "timestamp_utc": "2026-11-21T16:23:42.665928+00:00",
-  "git_rev": "969dfd7",
+  "label": "scope-filter",
+  "timestamp_utc": "2026-11-21T16:54:45.987258+00:00",
+  "git_rev": "2013651",
   "python": "3.12.3",
   "dataset": "eval_v1.jsonl",
   "n_questions_total": 82,
   "n_questions_manual": 57,
   "n_chunks": 450,
   "results": {
+    "bm25-unigram": {
+      "overall": {
+        "hit@1": 0.7017543859649122,
+        "hit@3": 0.8596491228070176,
+        "hit@5": 0.9649122807017544,
+        "hit@10": 1.0,
+        "recall@1": 0.7017543859649122,
+        "recall@3": 0.8596491228070176,
+        "recall@5": 0.9649122807017544,
+        "recall@10": 1.0,
+        "mrr": 0.7951963241436926,
+        "ndcg@10": 0.8450148707131752,
+        "n": 57
+      },
+      "by_difficulty": {
+        "lexical": {
+          "hit@1": 0.72,
+          "hit@3": 0.84,
+          "hit@5": 0.96,
+          "hit@10": 1.0,
+          "recall@1": 0.72,
+          "recall@3": 0.84,
+          "recall@5": 0.96,
+          "recall@10": 1.0,
+          "mrr": 0.7973333333333333,
+          "ndcg@10": 0.8459078144953242,
+          "n": 25
+        },
+        "semantic": {
+          "hit@1": 0.6875,
+          "hit@3": 0.875,
+          "hit@5": 0.96875,
+          "hit@10": 1.0,
+          "recall@1": 0.6875,
+          "recall@3": 0.875,
+          "recall@5": 0.96875,
+          "recall@10": 1.0,
+          "mrr": 0.7935267857142857,
+          "ndcg@10": 0.8443172583833715,
+          "n": 32
+        }
+      },
+      "per_question": [
+        {
+          "id": "q001",
+          "difficulty": "lexical",
+          "mrr": 0.2,
+          "top1": "may-giat-lg#err-e5",
+          "gt": [
+            "may-lanh-daikin#err-e5"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.38685280723454163
+        },
+        {
+          "id": "q002",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-lanh-lg#err-h6",
+          "gt": [
+            "may-lanh-lg#err-h6"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q003",
+          "difficulty": "lexical",
+          "mrr": 0.16666666666666666,
+          "top1": "may-lanh-casper#err-p4",
+          "gt": [
+            "may-lanh-panasonic#err-p4"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.3562071871080222
+        },
+        {
+          "id": "q004",
+          "difficulty": "lexical",
+          "mrr": 0.2,
+          "top1": "may-lanh-casper#err-p4",
+          "gt": [
+            "may-lanh-samsung#err-f1"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.38685280723454163
+        },
+        {
+          "id": "q005",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-electrolux#err-e10",
+          "gt": [
+            "may-giat-electrolux#err-e10"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q006",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-toshiba#err-e20",
+          "gt": [
+            "may-giat-toshiba#err-e20"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q007",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-lg#err-ue",
+          "gt": [
+            "may-giat-lg#err-ue"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q008",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tu-lanh-lg#err-ef",
+          "gt": [
+            "tu-lanh-lg#err-ef"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q009",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tu-lanh-sharp#err-e2",
+          "gt": [
+            "tu-lanh-sharp#err-e2"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q010",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tivi-sony#err-no-signal",
+          "gt": [
+            "tivi-sony#err-no-signal"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q011",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tivi-tcl#err-wifi-01",
+          "gt": [
+            "tivi-tcl#err-wifi-01"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q012",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-samsung#err-e40",
+          "gt": [
+            "may-giat-samsung#err-e40"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q013",
+          "difficulty": "lexical",
+          "mrr": 0.3333333333333333,
+          "top1": "may-giat-lg#err-e5",
+          "gt": [
+            "may-giat-aqua#err-e5"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q014",
+          "difficulty": "lexical",
+          "mrr": 0.2,
+          "top1": "may-giat-panasonic#err-e5",
+          "gt": [
+            "tu-lanh-panasonic#err-e5"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.38685280723454163
+        },
+        {
+          "id": "q015",
+          "difficulty": "lexical",
+          "mrr": 0.5,
+          "top1": "may-lanh-gree#err-f1",
+          "gt": [
+            "may-lanh-gree#err-e1"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q016",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tivi-casper#err-e1",
+          "gt": [
+            "tivi-casper#err-e1"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q017",
+          "difficulty": "lexical",
+          "mrr": 0.3333333333333333,
+          "top1": "may-lanh-casper#err-p4",
+          "gt": [
+            "tu-lanh-aqua#err-e1"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q018",
+          "difficulty": "semantic",
+          "mrr": 0.3333333333333333,
+          "top1": "may-lanh-casper#err-p4",
+          "gt": [
+            "may-lanh-daikin#err-e5"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q019",
+          "difficulty": "semantic",
+          "mrr": 0.5,
+          "top1": "may-lanh-samsung#err-h6",
+          "gt": [
+            "may-lanh-toshiba#err-h6"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q020",
+          "difficulty": "semantic",
+          "mrr": 0.3333333333333333,
+          "top1": "may-lanh-daikin#err-f1",
+          "gt": [
+            "may-lanh-midea#err-f1"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q021",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-lanh-casper#err-e1",
+          "gt": [
+            "may-lanh-casper#err-e1"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q022",
+          "difficulty": "semantic",
+          "mrr": 0.5,
+          "top1": "may-giat-panasonic#err-e20",
+          "gt": [
+            "may-giat-panasonic#err-e10"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q023",
+          "difficulty": "semantic",
+          "mrr": 0.14285714285714285,
+          "top1": "may-giat-electrolux#err-e10",
+          "gt": [
+            "may-giat-casper#err-e20"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.3333333333333333
+        },
+        {
+          "id": "q024",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-giat-panasonic#err-ue",
+          "gt": [
+            "may-giat-panasonic#err-ue"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q025",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-giat-toshiba#err-e40",
+          "gt": [
+            "may-giat-toshiba#err-e40"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q026",
+          "difficulty": "semantic",
+          "mrr": 0.3333333333333333,
+          "top1": "tu-lanh-panasonic#err-ef",
+          "gt": [
+            "tu-lanh-samsung#err-ef"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q027",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "tu-lanh-electrolux#err-e1",
+          "gt": [
+            "tu-lanh-electrolux#err-e1"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q028",
+          "difficulty": "semantic",
+          "mrr": 0.25,
+          "top1": "tu-lanh-casper#err-ef",
+          "gt": [
+            "tu-lanh-toshiba#err-e2"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.43067655807339306
+        },
+        {
+          "id": "q029",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "tivi-xiaomi#err-wifi-01",
+          "gt": [
+            "tivi-xiaomi#err-wifi-01"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q030",
+          "difficulty": "semantic",
+          "mrr": 0.25,
+          "top1": "tivi-casper#err-e1",
+          "gt": [
+            "tivi-lg#err-e1"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.43067655807339306
+        },
+        {
+          "id": "q031",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "laptop-dell#err-quat-on",
+          "gt": [
+            "laptop-dell#err-quat-on"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q032",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "laptop-acer#err-khong-sac",
+          "gt": [
+            "laptop-acer#err-khong-sac"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q033",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "laptop-hp#err-man-den",
+          "gt": [
+            "laptop-hp#err-man-den"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q034",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "dien-thoai-xiaomi#err-sac-cham",
+          "gt": [
+            "dien-thoai-xiaomi#err-sac-cham"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q035",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "dien-thoai-oppo#err-nong",
+          "gt": [
+            "dien-thoai-oppo#err-nong"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q036",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "dien-thoai-samsung#err-pin-tut",
+          "gt": [
+            "dien-thoai-samsung#err-pin-tut"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q037",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-lanh-daikin#mnt-ve-sinh-luoi-loc-bui",
+          "gt": [
+            "may-lanh-daikin#mnt-ve-sinh-luoi-loc-bui"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q038",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-lanh-casper#mnt-kiem-tra-gas",
+          "gt": [
+            "may-lanh-casper#mnt-kiem-tra-gas"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q039",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-lanh-lg#mnt-ve-sinh-dan-nong-va-dan-lanh",
+          "gt": [
+            "may-lanh-lg#mnt-ve-sinh-dan-nong-va-dan-lanh"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q040",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-giat-electrolux#mnt-ve-sinh-bo-loc-xa",
+          "gt": [
+            "may-giat-electrolux#mnt-ve-sinh-bo-loc-xa"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q041",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-samsung#mnt-chay-chu-trinh-ve-sinh-long",
+          "gt": [
+            "may-giat-samsung#mnt-chay-chu-trinh-ve-sinh-long"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q042",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-giat-aqua#mnt-lau-gioang-cao-su-cua",
+          "gt": [
+            "may-giat-aqua#mnt-lau-gioang-cao-su-cua"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q043",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "laptop-msi#mnt-thay-keo-tan-nhiet",
+          "gt": [
+            "laptop-msi#mnt-thay-keo-tan-nhiet"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q044",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "laptop-lenovo#mnt-ve-sinh-khe-tan-nhiet",
+          "gt": [
+            "laptop-lenovo#mnt-ve-sinh-khe-tan-nhiet"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q045",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tu-lanh-sharp#mnt-xa-tuyet-thu-cong",
+          "gt": [
+            "tu-lanh-sharp#mnt-xa-tuyet-thu-cong"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q046",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "dien-thoai-apple#mnt-hieu-chinh-pin",
+          "gt": [
+            "dien-thoai-apple#mnt-hieu-chinh-pin"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q047",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "tivi-coocaa#mnt-cap-nhat-phan-mem",
+          "gt": [
+            "tivi-coocaa#mnt-cap-nhat-phan-mem"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q048",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-giat-electrolux#s4",
+          "gt": [
+            "may-giat-electrolux#s4"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q049",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-giat-lg#s4",
+          "gt": [
+            "may-giat-lg#s4"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q050",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "tu-lanh-panasonic#s4",
+          "gt": [
+            "tu-lanh-panasonic#s4"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q051",
+          "difficulty": "semantic",
+          "mrr": 0.25,
+          "top1": "dien-thoai-realme#s1",
+          "gt": [
+            "dien-thoai-realme#s4"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.43067655807339306
+        },
+        {
+          "id": "q052",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-lanh-gree#s4",
+          "gt": [
+            "may-lanh-gree#s4"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q053",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "tivi-samsung#s4",
+          "gt": [
+            "tivi-samsung#s4"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q054",
+          "difficulty": "semantic",
+          "mrr": 0.5,
+          "top1": "laptop-asus#s1",
+          "gt": [
+            "laptop-asus#s4"
+          ],
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 0.6309297535714575
+        },
+        {
+          "id": "q055",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "may-lanh-daikin#s5",
+          "gt": [
+            "may-lanh-daikin#s5"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q056",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "tu-lanh-toshiba#s5",
+          "gt": [
+            "tu-lanh-toshiba#s5"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        {
+          "id": "q057",
+          "difficulty": "semantic",
+          "mrr": 1.0,
+          "top1": "dien-thoai-apple#s5",
+          "gt": [
+            "dien-thoai-apple#s5"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
+        }
+      ]
+    },
     "bm25": {
       "overall": {
         "hit@1": 0.7543859649122807,
@@ -1079,45 +2150,45 @@
         }
       ]
     },
-    "bm25-unigram": {
+    "bm25+scope": {
       "overall": {
-        "hit@1": 0.7017543859649122,
-        "hit@3": 0.8596491228070176,
-        "hit@5": 0.9649122807017544,
+        "hit@1": 0.9122807017543859,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
         "hit@10": 1.0,
-        "recall@1": 0.7017543859649122,
-        "recall@3": 0.8596491228070176,
-        "recall@5": 0.9649122807017544,
+        "recall@1": 0.9122807017543859,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
         "recall@10": 1.0,
-        "mrr": 0.7951963241436926,
-        "ndcg@10": 0.8450148707131752,
+        "mrr": 0.9532163742690059,
+        "ndcg@10": 0.9653284037594005,
         "n": 57
       },
       "by_difficulty": {
         "lexical": {
-          "hit@1": 0.72,
-          "hit@3": 0.84,
-          "hit@5": 0.96,
+          "hit@1": 0.92,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "recall@1": 0.72,
-          "recall@3": 0.84,
-          "recall@5": 0.96,
+          "recall@1": 0.92,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr": 0.7973333333333333,
-          "ndcg@10": 0.8459078144953242,
+          "mrr": 0.9533333333333333,
+          "ndcg@10": 0.9652371901428584,
           "n": 25
         },
         "semantic": {
-          "hit@1": 0.6875,
-          "hit@3": 0.875,
-          "hit@5": 0.96875,
+          "hit@1": 0.90625,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
           "hit@10": 1.0,
-          "recall@1": 0.6875,
-          "recall@3": 0.875,
-          "recall@5": 0.96875,
+          "recall@1": 0.90625,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
           "recall@10": 1.0,
-          "mrr": 0.7935267857142857,
-          "ndcg@10": 0.8443172583833715,
+          "mrr": 0.953125,
+          "ndcg@10": 0.9653996643973242,
           "n": 32
         }
       },
@@ -1125,20 +2196,20 @@
         {
           "id": "q001",
           "difficulty": "lexical",
-          "mrr": 0.2,
-          "top1": "may-giat-lg#err-e5",
+          "mrr": 1.0,
+          "top1": "may-lanh-daikin#err-e5",
           "gt": [
             "may-lanh-daikin#err-e5"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.38685280723454163
+          "ndcg@10": 1.0
         },
         {
           "id": "q002",
@@ -1161,38 +2232,38 @@
         {
           "id": "q003",
           "difficulty": "lexical",
-          "mrr": 0.16666666666666666,
-          "top1": "may-lanh-casper#err-p4",
+          "mrr": 0.3333333333333333,
+          "top1": "may-lanh-panasonic#s4",
           "gt": [
             "may-lanh-panasonic#err-p4"
           ],
           "hit@1": 0.0,
           "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
-          "hit@5": 0.0,
-          "recall@5": 0.0,
-          "hit@10": 1.0,
-          "recall@10": 1.0,
-          "ndcg@10": 0.3562071871080222
-        },
-        {
-          "id": "q004",
-          "difficulty": "lexical",
-          "mrr": 0.2,
-          "top1": "may-lanh-casper#err-p4",
-          "gt": [
-            "may-lanh-samsung#err-f1"
-          ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.38685280723454163
+          "ndcg@10": 0.5
+        },
+        {
+          "id": "q004",
+          "difficulty": "lexical",
+          "mrr": 1.0,
+          "top1": "may-lanh-samsung#err-f1",
+          "gt": [
+            "may-lanh-samsung#err-f1"
+          ],
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0
         },
         {
           "id": "q005",
@@ -1341,38 +2412,38 @@
         {
           "id": "q013",
           "difficulty": "lexical",
-          "mrr": 0.3333333333333333,
-          "top1": "may-giat-lg#err-e5",
+          "mrr": 1.0,
+          "top1": "may-giat-aqua#err-e5",
           "gt": [
             "may-giat-aqua#err-e5"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.5
+          "ndcg@10": 1.0
         },
         {
           "id": "q014",
           "difficulty": "lexical",
-          "mrr": 0.2,
-          "top1": "may-giat-panasonic#err-e5",
+          "mrr": 1.0,
+          "top1": "tu-lanh-panasonic#err-e5",
           "gt": [
             "tu-lanh-panasonic#err-e5"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.38685280723454163
+          "ndcg@10": 1.0
         },
         {
           "id": "q015",
@@ -1413,74 +2484,74 @@
         {
           "id": "q017",
           "difficulty": "lexical",
-          "mrr": 0.3333333333333333,
-          "top1": "may-lanh-casper#err-p4",
+          "mrr": 1.0,
+          "top1": "tu-lanh-aqua#err-e1",
           "gt": [
             "tu-lanh-aqua#err-e1"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.5
+          "ndcg@10": 1.0
         },
         {
           "id": "q018",
           "difficulty": "semantic",
-          "mrr": 0.3333333333333333,
-          "top1": "may-lanh-casper#err-p4",
+          "mrr": 1.0,
+          "top1": "may-lanh-daikin#err-e5",
           "gt": [
             "may-lanh-daikin#err-e5"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.5
+          "ndcg@10": 1.0
         },
         {
           "id": "q019",
           "difficulty": "semantic",
-          "mrr": 0.5,
-          "top1": "may-lanh-samsung#err-h6",
+          "mrr": 1.0,
+          "top1": "may-lanh-toshiba#err-h6",
           "gt": [
             "may-lanh-toshiba#err-h6"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.6309297535714575
+          "ndcg@10": 1.0
         },
         {
           "id": "q020",
           "difficulty": "semantic",
-          "mrr": 0.3333333333333333,
-          "top1": "may-lanh-daikin#err-f1",
+          "mrr": 1.0,
+          "top1": "may-lanh-midea#err-f1",
           "gt": [
             "may-lanh-midea#err-f1"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.5
+          "ndcg@10": 1.0
         },
         {
           "id": "q021",
@@ -1521,20 +2592,20 @@
         {
           "id": "q023",
           "difficulty": "semantic",
-          "mrr": 0.14285714285714285,
-          "top1": "may-giat-electrolux#err-e10",
+          "mrr": 0.5,
+          "top1": "may-giat-casper#s1",
           "gt": [
             "may-giat-casper#err-e20"
           ],
           "hit@1": 0.0,
           "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
-          "hit@5": 0.0,
-          "recall@5": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.3333333333333333
+          "ndcg@10": 0.6309297535714575
         },
         {
           "id": "q024",
@@ -1575,20 +2646,20 @@
         {
           "id": "q026",
           "difficulty": "semantic",
-          "mrr": 0.3333333333333333,
-          "top1": "tu-lanh-panasonic#err-ef",
+          "mrr": 1.0,
+          "top1": "tu-lanh-samsung#err-ef",
           "gt": [
             "tu-lanh-samsung#err-ef"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.5
+          "ndcg@10": 1.0
         },
         {
           "id": "q027",
@@ -1611,20 +2682,20 @@
         {
           "id": "q028",
           "difficulty": "semantic",
-          "mrr": 0.25,
-          "top1": "tu-lanh-casper#err-ef",
+          "mrr": 1.0,
+          "top1": "tu-lanh-toshiba#err-e2",
           "gt": [
             "tu-lanh-toshiba#err-e2"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.43067655807339306
+          "ndcg@10": 1.0
         },
         {
           "id": "q029",
@@ -1647,20 +2718,20 @@
         {
           "id": "q030",
           "difficulty": "semantic",
-          "mrr": 0.25,
-          "top1": "tivi-casper#err-e1",
+          "mrr": 1.0,
+          "top1": "tivi-lg#err-e1",
           "gt": [
             "tivi-lg#err-e1"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.43067655807339306
+          "ndcg@10": 1.0
         },
         {
           "id": "q031",
@@ -2025,20 +3096,20 @@
         {
           "id": "q051",
           "difficulty": "semantic",
-          "mrr": 0.25,
+          "mrr": 0.5,
           "top1": "dien-thoai-realme#s1",
           "gt": [
             "dien-thoai-realme#s4"
           ],
           "hit@1": 0.0,
           "recall@1": 0.0,
-          "hit@3": 0.0,
-          "recall@3": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.43067655807339306
+          "ndcg@10": 0.6309297535714575
         },
         {
           "id": "q052",
@@ -2079,20 +3150,20 @@
         {
           "id": "q054",
           "difficulty": "semantic",
-          "mrr": 0.5,
-          "top1": "laptop-asus#s1",
+          "mrr": 1.0,
+          "top1": "laptop-asus#s4",
           "gt": [
             "laptop-asus#s4"
           ],
-          "hit@1": 0.0,
-          "recall@1": 0.0,
+          "hit@1": 1.0,
+          "recall@1": 1.0,
           "hit@3": 1.0,
           "recall@3": 1.0,
           "hit@5": 1.0,
           "recall@5": 1.0,
           "hit@10": 1.0,
           "recall@10": 1.0,
-          "ndcg@10": 0.6309297535714575
+          "ndcg@10": 1.0
         },
         {
           "id": "q055",

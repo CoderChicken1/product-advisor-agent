@@ -26,8 +26,8 @@ psql:    ## Mo psql
 shell:   ## Shell trong container api
 	docker compose exec api bash
 
-test:    ## Chay pytest
-	docker compose exec api python -m pytest -q
+test:    ## Chay test
+	PYTHONPATH=src python3 -m unittest discover -s tests
 
 lint:    ## Kiem tra code
 	ruff check src tests evals
