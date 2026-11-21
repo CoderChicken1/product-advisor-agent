@@ -1,0 +1,45 @@
+[project]
+name = "product-advisor-agent"
+version = "0.1.0"
+description = "Agent tu van san pham dien may - LangGraph + hybrid RAG"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.3",
+    "pgvector>=0.3.6",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-postgres>=2.0.8",
+    "langchain-core>=0.3.21",
+    "langchain-anthropic>=0.3.0",
+]
+rag = [
+    "sentence-transformers>=3.3.0",
+    "FlagEmbedding>=1.3.2",
+]
+eval = [
+    "deepeval>=1.5.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

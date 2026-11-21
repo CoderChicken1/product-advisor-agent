@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/raw/*
+!data/raw/.gitkeep
+evals/reports/*.json
+!evals/reports/.gitkeep
+.DS_Store
