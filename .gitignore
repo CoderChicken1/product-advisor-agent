@@ -11,3 +11,6 @@ data/raw/*
 evals/reports/*.json
 !evals/reports/.gitkeep
 .DS_Store
+
+# Catalog sinh lai duoc bang: python3 scripts/gen_catalog.py
+# Van commit de nguoi doc repo xem duoc ngay, va de eval tai lap duoc.
