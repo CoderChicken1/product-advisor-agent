@@ -23,7 +23,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-MANUALS = RAW / "manuals"
 
 SEED = 20261121
 
@@ -463,142 +462,12 @@ def gen_products(n: int) -> list[dict]:
 # Moi tai lieu chua SU KIEN CU THE, KIEM CHUNG DUOC (ma loi, chu ky
 # bao duong, dieu kien bao hanh). Cau hoi eval se nham vao day, nen
 # ground truth khong mo ho.
-# --------------------------------------------------------------------
-
-MANUAL_SPECS = [
-    {
-        "slug": "may-giat-cua-truoc",
-        "title": "Hướng dẫn sử dụng máy giặt cửa trước",
-        "category": "may-giat",
-        "errors": [
-            ("E10", "Máy không cấp đủ nước trong 4 phút", "Kiểm tra van nước, lưới lọc đầu cấp bị nghẹt"),
-            ("E20", "Không xả hết nước sau 5 phút", "Vệ sinh bộ lọc xả ở góc dưới bên phải máy"),
-            ("E40", "Cửa máy chưa đóng chặt", "Đóng lại cửa, kiểm tra quần áo kẹt ở gioăng"),
-            ("UE", "Lồng giặt lệch tải", "Dàn đều quần áo, không giặt một món nặng đơn lẻ"),
-        ],
-        "maintenance": [("Vệ sinh bộ lọc xả", "1 tháng/lần"),
-                        ("Chạy chu trình vệ sinh lồng", "2 tháng/lần"),
-                        ("Lau gioăng cao su cửa", "1 tuần/lần")],
-        "warranty_years": 2, "motor_warranty_years": 10,
-    },
-    {
-        "slug": "may-lanh-treo-tuong",
-        "title": "Hướng dẫn sử dụng và bảo dưỡng máy lạnh treo tường",
-        "category": "may-lanh",
-        "errors": [
-            ("F1", "Cảm biến nhiệt độ dàn lạnh lỗi", "Gọi kỹ thuật, không tự tháo dàn"),
-            ("E5", "Quá dòng máy nén", "Kiểm tra điện áp nguồn, phải trong khoảng 198V - 242V"),
-            ("H6", "Quạt dàn lạnh không quay", "Kiểm tra vật cản ở cánh quạt"),
-            ("P4", "Lỗi cảm biến nhiệt máy nén", "Ngắt điện 10 phút rồi khởi động lại; còn báo thì gọi bảo hành"),
-        ],
-        "maintenance": [("Vệ sinh lưới lọc bụi", "2 tuần/lần"),
-                        ("Vệ sinh dàn nóng và dàn lạnh", "6 tháng/lần"),
-                        ("Kiểm tra gas", "12 tháng/lần")],
-        "warranty_years": 2, "motor_warranty_years": 10,
-    },
-    {
-        "slug": "tu-lanh-inverter",
-        "title": "Hướng dẫn sử dụng tủ lạnh Inverter",
-        "category": "tu-lanh",
-        "errors": [
-            ("E1", "Cảm biến ngăn mát lỗi", "Gọi kỹ thuật kiểm tra board"),
-            ("E2", "Cảm biến xả đá lỗi", "Rút điện 30 phút, cắm lại"),
-            ("EF", "Quạt dàn lạnh không chạy", "Kiểm tra đá bám quanh quạt, xả đá thủ công"),
-        ],
-        "maintenance": [("Vệ sinh gioăng cửa", "1 tháng/lần"),
-                        ("Vệ sinh dàn nóng phía sau", "6 tháng/lần"),
-                        ("Xả tuyết thủ công (tủ 1 cửa)", "1 tháng/lần")],
-        "warranty_years": 2, "motor_warranty_years": 12,
-    },
-    {
-        "slug": "tivi-thong-minh",
-        "title": "Hướng dẫn cài đặt tivi thông minh",
-        "category": "tivi",
-        "errors": [
-            ("NO-SIGNAL", "Không có tín hiệu đầu vào", "Kiểm tra đúng cổng HDMI đang chọn"),
-            ("WIFI-01", "Không kết nối được Wi-Fi", "Tivi chỉ bắt băng tần 2.4GHz ở một số model, kiểm tra router"),
-        ],
-        "maintenance": [("Lau màn hình bằng khăn microfiber khô", "1 tuần/lần"),
-                        ("Cập nhật phần mềm", "3 tháng/lần")],
-        "warranty_years": 2, "motor_warranty_years": 0,
-    },
-    {
-        "slug": "dien-thoai-pin-sac",
-        "title": "Hướng dẫn chăm sóc pin và sạc điện thoại",
-        "category": "dien-thoai",
-        "errors": [
-            ("SẠC-CHẬM", "Máy sạc chậm hơn bình thường", "Dùng đúng củ sạc kèm máy, kiểm tra cổng sạc bám bụi"),
-            ("NÓNG", "Máy nóng khi sạc", "Tháo ốp lưng, không vừa sạc vừa chơi game nặng"),
-        ],
-        "maintenance": [("Hiệu chỉnh pin (xả về 5% rồi sạc đầy)", "3 tháng/lần"),
-                        ("Vệ sinh cổng sạc", "1 tháng/lần")],
-        "warranty_years": 1, "motor_warranty_years": 0,
-    },
-    {
-        "slug": "laptop-ve-sinh",
-        "title": "Hướng dẫn vệ sinh và bảo dưỡng laptop",
-        "category": "laptop",
-        "errors": [
-            ("QUẠT-ỒN", "Quạt kêu to bất thường", "Vệ sinh khe tản nhiệt, thay keo tản nhiệt nếu máy trên 2 năm"),
-            ("KHÔNG-SẠC", "Cắm sạc nhưng không vào pin", "Kiểm tra adapter, thử cổng sạc khác nếu máy có 2 cổng"),
-        ],
-        "maintenance": [("Vệ sinh khe tản nhiệt", "6 tháng/lần"),
-                        ("Thay keo tản nhiệt", "24 tháng/lần"),
-                        ("Kiểm tra sức khỏe pin", "6 tháng/lần")],
-        "warranty_years": 2, "motor_warranty_years": 0,
-    },
-]
-
-
-def render_manual(spec: dict) -> str:
-    lines = [
-        f"# {spec['title']}", "",
-        f"Tài liệu áp dụng cho nhóm sản phẩm: **{CATEGORIES[spec['category']]['label']}**.",
-        "Phiên bản tài liệu: v1. Cập nhật: 11/2026.", "",
-        "## 1. Trước khi sử dụng", "",
-        "Đọc kỹ hướng dẫn trước khi vận hành lần đầu. Kiểm tra sản phẩm không",
-        "có vết móp, nứt phát sinh trong quá trình vận chuyển. Giữ lại hộp và",
-        "phiếu bảo hành trong suốt thời gian còn bảo hành.", "",
-        "## 2. Bảng mã lỗi thường gặp", "",
-        "| Mã lỗi | Ý nghĩa | Cách xử lý |",
-        "| --- | --- | --- |",
-    ]
-    for code, meaning, fix in spec["errors"]:
-        lines.append(f"| `{code}` | {meaning} | {fix} |")
-    lines += ["", "## 3. Lịch bảo dưỡng định kỳ", "",
-              "| Hạng mục | Tần suất |", "| --- | --- |"]
-    for item, freq in spec["maintenance"]:
-        lines.append(f"| {item} | {freq} |")
-
-    lines += [
-        "", "## 4. Điều kiện bảo hành", "",
-        f"Thời gian bảo hành chính hãng: **{spec['warranty_years']} năm** kể từ ngày mua,",
-        "tính theo hóa đơn hoặc tem bảo hành dán trên thân máy.",
-    ]
-    if spec["motor_warranty_years"]:
-        lines.append(
-            f"Riêng động cơ và máy nén được bảo hành **{spec['motor_warranty_years']} năm**."
-        )
-    lines += [
-        "", "Bảo hành **không áp dụng** trong các trường hợp sau:", "",
-        "- Tem bảo hành bị rách, tẩy xóa hoặc không còn đọc được số sê-ri.",
-        "- Sản phẩm bị ngập nước, cháy nổ do chập điện ngoài sản phẩm.",
-        "- Tự ý tháo máy hoặc sửa chữa tại đơn vị không được ủy quyền.",
-        "- Hư hỏng do thiên tai, côn trùng, chuột cắn dây.",
-        "", "## 5. Liên hệ hỗ trợ", "",
-        "Tổng đài hỗ trợ kỹ thuật hoạt động 08:00 - 21:30 tất cả các ngày trong tuần.",
-        "Thời gian tiếp nhận và phản hồi yêu cầu bảo hành tối đa 48 giờ làm việc.", "",
-    ]
-    return "\n".join(lines)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=400, help="so luong SKU")
     args = ap.parse_args()
 
     RAW.mkdir(parents=True, exist_ok=True)
-    MANUALS.mkdir(parents=True, exist_ok=True)
 
     products = gen_products(args.n)
     out_csv = RAW / "products.csv"
@@ -609,9 +478,6 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(products)
 
-    for spec in MANUAL_SPECS:
-        (MANUALS / f"{spec['slug']}.md").write_text(render_manual(spec), encoding="utf-8")
-
     by_cat: dict[str, int] = {}
     for row in products:
         by_cat[row["category"]] = by_cat.get(row["category"], 0) + 1
@@ -620,10 +486,7 @@ def main() -> None:
     for cat, count in sorted(by_cat.items()):
         prices = [r["price"] for r in products if r["category"] == cat]
         print(f"    {cat:<12} {count:>4} SKU   giá {min(prices):>10,} - {max(prices):>10,} đ")
-    print(f"✓ {MANUALS.relative_to(ROOT)}/  —  {len(MANUAL_SPECS)} tài liệu")
-    total_errors = sum(len(s["errors"]) for s in MANUAL_SPECS)
-    total_maint = sum(len(s["maintenance"]) for s in MANUAL_SPECS)
-    print(f"    {total_errors} mã lỗi, {total_maint} mục bảo dưỡng  → nguồn ground truth cho sp-03")
+    print("  (tài liệu hướng dẫn: chạy scripts/gen_manuals.py)")
 
 
 if __name__ == "__main__":

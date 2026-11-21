@@ -8,8 +8,7 @@ venv/
 *.egg-info/
 data/raw/*
 !data/raw/.gitkeep
-evals/reports/*.json
-!evals/reports/.gitkeep
+# bao cao eval DUOC commit: day la bang chung cho bang baseline -> after
 .DS_Store
 
 # Catalog sinh lai duoc bang: python3 scripts/gen_catalog.py
