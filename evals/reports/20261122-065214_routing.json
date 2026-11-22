@@ -1,0 +1,596 @@
+{
+  "label": "routing",
+  "timestamp_utc": "2026-11-22T06:52:14.452501+00:00",
+  "git_rev": "6236636",
+  "python": "3.12.3",
+  "prompt_version": "v1",
+  "metric": "tool_selection_accuracy",
+  "n_questions": 82,
+  "results": {
+    "rule-based": {
+      "overall": 0.9024390243902439,
+      "by_expected": {
+        "search_products": 1.0,
+        "compare_specs": 1.0,
+        "search_manual": 0.8596491228070176,
+        "none": 1.0
+      },
+      "per_question": [
+        {
+          "id": "q001",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q002",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q003",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q004",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q005",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q006",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q007",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q008",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q009",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q010",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q011",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q012",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q013",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q014",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q015",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q016",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q017",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q018",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q019",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q020",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q021",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q022",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q023",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q024",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q025",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q026",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q027",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q028",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q029",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q030",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q031",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q032",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q033",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q034",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q035",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q036",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_products",
+          "ok": false
+        },
+        {
+          "id": "q037",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q038",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q039",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q040",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q041",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q042",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q043",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q044",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q045",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q046",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q047",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q048",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q049",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q050",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q051",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q052",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q053",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q054",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q055",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q056",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q057",
+          "type": "manual",
+          "expected": "search_manual",
+          "got": "search_manual",
+          "ok": true
+        },
+        {
+          "id": "q058",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q059",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q060",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q061",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q062",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q063",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q064",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q065",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q066",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q067",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q068",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q069",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q070",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q071",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q072",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q073",
+          "type": "product",
+          "expected": "search_products",
+          "got": "search_products",
+          "ok": true
+        },
+        {
+          "id": "q074",
+          "type": "compare",
+          "expected": "compare_specs",
+          "got": "compare_specs",
+          "ok": true
+        },
+        {
+          "id": "q075",
+          "type": "compare",
+          "expected": "compare_specs",
+          "got": "compare_specs",
+          "ok": true
+        },
+        {
+          "id": "q076",
+          "type": "compare",
+          "expected": "compare_specs",
+          "got": "compare_specs",
+          "ok": true
+        },
+        {
+          "id": "q077",
+          "type": "compare",
+          "expected": "compare_specs",
+          "got": "compare_specs",
+          "ok": true
+        },
+        {
+          "id": "q078",
+          "type": "out_of_scope",
+          "expected": "none",
+          "got": "none",
+          "ok": true
+        },
+        {
+          "id": "q079",
+          "type": "out_of_scope",
+          "expected": "none",
+          "got": "none",
+          "ok": true
+        },
+        {
+          "id": "q080",
+          "type": "out_of_scope",
+          "expected": "none",
+          "got": "none",
+          "ok": true
+        },
+        {
+          "id": "q081",
+          "type": "out_of_scope",
+          "expected": "none",
+          "got": "none",
+          "ok": true
+        },
+        {
+          "id": "q082",
+          "type": "out_of_scope",
+          "expected": "none",
+          "got": "none",
+          "ok": true
+        }
+      ]
+    }
+  }
+}

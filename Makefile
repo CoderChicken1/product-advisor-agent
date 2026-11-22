@@ -35,5 +35,13 @@ lint:    ## Kiem tra code
 fmt:     ## Format
 	ruff format src tests evals
 
-eval:    ## Chay eval suite (sp-04 tro di)
-	docker compose exec api python -m evals.run
+eval:    ## Chay eval truy hoi tai lieu
+	PYTHONPATH=src python3 -m evals.run
+
+routing: ## Do do chinh xac chon cong cu
+	PYTHONPATH=src python3 -m evals.run_routing
+
+data:    ## Sinh lai catalog va tai lieu
+	python3 scripts/gen_catalog.py
+	python3 scripts/gen_manuals.py
+	PYTHONPATH=src python3 scripts/build_evalset.py
