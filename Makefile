@@ -47,3 +47,11 @@ data:    ## Sinh lai catalog va tai lieu
 	python3 scripts/gen_catalog.py
 	python3 scripts/gen_manuals.py
 	PYTHONPATH=src python3 scripts/build_evalset.py
+
+chat:    ## Chay thu agent (them "ARGS=--fake" de khong can API key)
+	$(PY) scripts/chat.py $(ARGS)
+
+install: ## Tao .venv va cai phu thuoc
+	python3 -m venv .venv
+	.venv/bin/pip install -q -e ".[agent,dev]"
+	@echo "Xong. Chay: make data && make test"
