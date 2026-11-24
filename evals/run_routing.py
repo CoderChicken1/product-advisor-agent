@@ -6,9 +6,14 @@
 Chi so nay quan trong vi chon sai cong cu thi retrieval tot den may
 cung vo ich - agent se tra loi dung quy trinh nhung sai viec.
 
-Hien chay bo luat (khong LLM). Khi co API key, them router dung model
-vao `ROUTERS` va so cung mot bang - do la cach duy nhat biet LLM co
-thuc su hon mot bo luat don gian khong.
+    PYTHONPATH=src python3 -m evals.run_routing --routers rule-based,llm
+
+Bo luat la MOC SO SANH. So cung mot bang voi router LLM la cach duy
+nhat biet model co thuc su hon mot bo luat viet trong nua tieng khong
+- con so tran troi khong tra loi duoc cau do.
+
+Router LLM di dung duong agent that di (cung prompt, cung schema tool)
+va co cache ra dia, nen chay lai khong ton them tien.
 
 In ca ma tran nham lan, khong chi mot con so: chon nham
 search_products thanh search_manual va khong chiu tu choi cau ngoai
@@ -31,13 +36,13 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
 from app.agent.prompts import PROMPT_VERSION  # noqa: E402
-from app.agent.routing import RuleBasedRouter  # noqa: E402
+from app.tools import default_toolset  # noqa: E402
+from evals.routers import build_routers  # noqa: E402
 
 DATASET = ROOT / "evals" / "dataset" / "eval_v1.jsonl"
 REPORTS = ROOT / "evals" / "reports"
+DATA = ROOT / "data" / "raw"
 LABELS = ["search_products", "compare_specs", "search_manual", "none"]
-
-ROUTERS = {"rule-based": RuleBasedRouter}
 
 
 def git_rev() -> str:
@@ -51,20 +56,29 @@ def git_rev() -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="routing")
+    ap.add_argument("--routers", default="rule-based",
+                    help="danh sach cach nhau dau phay: rule-based, llm")
     args = ap.parse_args()
 
     questions = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines()]
+    names = [n.strip() for n in args.routers.split(",") if n.strip()]
 
-    results = {}
-    for name, cls in ROUTERS.items():
-        router = cls()
-        rows = []
-        for q in questions:
-            got = router.predict(q["question"])
-            rows.append({"id": q["id"], "type": q["type"],
-                         "expected": q["expected_tool"], "got": got,
-                         "ok": got == q["expected_tool"]})
+    # Chi doc du lieu khi thuc su can - router LLM can schema tool that,
+    # bo luat thi khong.
+    tools = default_toolset(DATA) if any(n != "rule-based" for n in names) else {}
+    routers = build_routers(names, tools)
+
+    results, usage = {}, {}
+    for name, router in routers.items():
+        texts = [q["question"] for q in questions]
+        got_all = (router.predict_many(texts) if hasattr(router, "predict_many")
+                   else [router.predict(t) for t in texts])
+        rows = [{"id": q["id"], "type": q["type"], "expected": q["expected_tool"],
+                 "got": got, "ok": got == q["expected_tool"]}
+                for q, got in zip(questions, got_all)]
         results[name] = rows
+        if getattr(router, "usage", None):
+            usage[name] = router.usage
 
     print(f"\nTool-selection accuracy — {len(questions)} câu\n")
     head = f"{'router':<14}{'tổng':>8}" + "".join(f"{t[:14]:>16}" for t in
@@ -98,6 +112,30 @@ def main() -> None:
             print(f"      ví dụ {ids[0]}: {sample['question'][:60]}")
             print(f"              cần {exp}, chọn {got}")
 
+    # Cac ca model khong goi tool nao: vua co the la tu choi dung, vua
+    # co the la hoi lai cho ro. Prompt that CO bao model hoi lai khi
+    # thieu thong tin, nen day la nhap nhang co that cua phep do, phai
+    # doc bang mat chu khong duoc lam tron thanh mot con so.
+    for name, router in routers.items():
+        texts = getattr(router, "no_tool_text", {})
+        if not texts:
+            continue
+        wrong_ids = {r["id"] for r in results[name] if not r["ok"] and r["got"] == "none"}
+        if not wrong_ids:
+            continue
+        print(f"\n{name}: {len(wrong_ids)} câu model KHÔNG gọi tool nhưng đáng lẽ phải gọi")
+        print("   (từ chối đúng hay hỏi lại cho rõ? đọc câu chữ rồi quyết)")
+        for q in questions:
+            if q["id"] not in wrong_ids:
+                continue
+            reply = texts.get(q["question"], "")
+            print(f"    {q['id']}: {q['question'][:62]}")
+            print(f"       model đáp: {reply[:80]}")
+
+    for name, u in usage.items():
+        print(f"\n{name}: {u['calls']} lần gọi thật, {u['cached']} lấy từ cache; "
+              f"{u['input_tokens']:,} token vào / {u['output_tokens']:,} token ra")
+
     REPORTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = REPORTS / f"{stamp}_{args.label}.json"
@@ -108,6 +146,7 @@ def main() -> None:
         "python": platform.python_version(),
         "prompt_version": PROMPT_VERSION,
         "metric": "tool_selection_accuracy",
+        "routers": names,
         "n_questions": len(questions),
         "results": {
             name: {
@@ -118,6 +157,12 @@ def main() -> None:
                     for label in LABELS
                 },
                 "per_question": rows,
+                **({"usage": usage[name]} if name in usage else {}),
+                **({"no_tool_text": {
+                    q["id"]: routers[name].no_tool_text.get(q["question"], "")
+                    for q in questions
+                    if q["question"] in getattr(routers[name], "no_tool_text", {})
+                }} if getattr(routers[name], "no_tool_text", None) else {}),
             } for name, rows in results.items()
         },
     }, ensure_ascii=False, indent=2), encoding="utf-8")

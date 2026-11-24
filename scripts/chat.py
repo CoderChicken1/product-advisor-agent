@@ -21,23 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from app.agent.graph import AgentGraph  # noqa: E402
+from app.core.dotenv import load_env  # noqa: E402
 from app.agent.protocols import Message  # noqa: E402
 from app.agent.stub import ScriptedChatModel, say, tool_call  # noqa: E402
 from app.tools import default_toolset  # noqa: E402
 
 DATA = ROOT / "data" / "raw"
-
-
-def load_env(path: Path) -> None:
-    """Doc .env don gian - khong them phu thuoc chi de lam viec nay."""
-    if not path.exists():
-        return
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip())
 
 
 def build_model(fake: bool):

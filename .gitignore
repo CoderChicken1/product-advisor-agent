@@ -15,3 +15,6 @@ data/raw/*
 # Van commit de nguoi doc repo xem duoc ngay, va de eval tai lap duoc.
 
 .venv/
+
+# Cache cau tra loi cua router LLM (chay lai khong ton tien, nhung khong commit)
+evals/.cache/

@@ -135,6 +135,7 @@ class AnthropicChatModel:
     api_key: str | None = None
     base_url: str | None = None
     max_tokens: int = 2048
+    temperature: float | None = None   # dat 0.0 khi do eval cho on dinh
     max_retries: int = 3
     request_timeout: float = 30.0
     total_timeout: float = 90.0
@@ -175,6 +176,8 @@ class AnthropicChatModel:
             "messages": payload,
             "timeout": self.request_timeout,
         }
+        if self.temperature is not None:
+            kwargs["temperature"] = self.temperature
         if system:
             kwargs["system"] = system
         if tools:

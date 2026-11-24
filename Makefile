@@ -1,6 +1,6 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 
-.PHONY: help up down logs ps psql shell test lint fmt eval clean
+.PHONY: help up down logs ps psql shell test lint fmt eval routing routing-llm data chat install clean
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-10s\033[0m %s\n",$$1,$$2}'
@@ -40,8 +40,11 @@ fmt:     ## Format
 eval:    ## Chay eval truy hoi tai lieu
 	PYTHONPATH=src python3 -m evals.run
 
-routing: ## Do do chinh xac chon cong cu
-	PYTHONPATH=src python3 -m evals.run_routing
+routing: ## Do do chinh xac chon cong cu (bo luat - khong can API key)
+	PYTHONPATH=src $(PY) -m evals.run_routing
+
+routing-llm: ## So bo luat vs router LLM (CAN API key; co cache)
+	PYTHONPATH=src $(PY) -m evals.run_routing --routers rule-based,llm --label routing-llm
 
 data:    ## Sinh lai catalog va tai lieu
 	python3 scripts/gen_catalog.py
