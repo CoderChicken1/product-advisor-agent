@@ -1,3 +1,5 @@
+PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
+
 .PHONY: help up down logs ps psql shell test lint fmt eval clean
 
 help:
@@ -27,7 +29,7 @@ shell:   ## Shell trong container api
 	docker compose exec api bash
 
 test:    ## Chay test
-	PYTHONPATH=src python3 -m unittest discover -s tests
+	PYTHONPATH=src LANGGRAPH_STRICT_MSGPACK=true $(PY) -m unittest discover -s tests
 
 lint:    ## Kiem tra code
 	ruff check src tests evals

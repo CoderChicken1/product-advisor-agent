@@ -17,10 +17,14 @@ dependencies = [
 
 [project.optional-dependencies]
 agent = [
-    "langgraph>=0.2.50",
+    # LangGraph 1.x: Command(goto=...) thay cho add_conditional_edges,
+    # va checkpoint msgpack chan kieu la neu khong khai bao truoc.
+    "langgraph>=1.2.24",
+    "langchain-core>=1.8.4",
+    "anthropic>=2.13.0",
+]
+agent-postgres = [
     "langgraph-checkpoint-postgres>=2.0.8",
-    "langchain-core>=0.3.21",
-    "langchain-anthropic>=0.3.0",
 ]
 rag = [
     "sentence-transformers>=3.3.0",

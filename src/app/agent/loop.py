@@ -70,6 +70,36 @@ class AgentResult:
         }
 
 
+def execute_call(call: ToolCall, tools: dict[str, ToolSpec]) -> tuple[dict, bool, str]:
+    """Chay mot loi goi tool. KHONG BAO GIO nem loi ra ngoai.
+
+    Moi loi deu tro thanh payload {"loi": ...} de dua nguoc vao hoi
+    thoai cho model doc va tu sua. Day la ham duy nhat biet ngu nghia
+    goi tool - ca vong lap thuan Python lan graph LangGraph deu goi
+    no, nen hai duong khong the lech nhau.
+    """
+    spec = tools.get(call.name)
+    if spec is None:
+        msg = f"không có công cụ tên {call.name!r}; hiện có: {', '.join(tools)}"
+        return {"loi": msg}, False, msg
+    try:
+        return spec.call(**call.arguments), True, ""
+    except ToolError as exc:
+        # Loi model tu sua duoc.
+        return {"loi": str(exc)}, False, str(exc)
+    except TypeError as exc:
+        return {"loi": f"tham số không đúng: {exc}"}, False, str(exc)
+
+
+def call_key(call: ToolCall) -> str:
+    """Khoa dinh danh mot loi goi, de phat hien goi lai y nguyen."""
+    return call.name + "|" + json.dumps(call.arguments, sort_keys=True, ensure_ascii=False)
+
+
+def collect_citations(payload: Any, out: list[str]) -> None:
+    _collect_citations(payload, out)
+
+
 def _call_key(call: ToolCall) -> str:
     return call.name + "|" + json.dumps(call.arguments, sort_keys=True, ensure_ascii=False)
 
@@ -142,23 +172,9 @@ def run_agent(question: str, model: ChatModel, tools: dict[str, ToolSpec], *,
             seen_calls.add(_call_key(call))
             tools_called.append(call.name)
             started = time.monotonic()
-            spec = tools.get(call.name)
-            if spec is None:
-                payload = {"loi": f"không có công cụ tên {call.name!r}; "
-                                  f"hiện có: {', '.join(tools)}"}
-                ok, err = False, payload["loi"]
-            else:
-                try:
-                    payload = spec.call(**call.arguments)
-                    _collect_citations(payload, citations)
-                    ok, err = True, ""
-                except ToolError as exc:
-                    # Loi model tu sua duoc -> dua nguoc vao hoi thoai.
-                    payload, ok, err = {"loi": str(exc)}, False, str(exc)
-                except TypeError as exc:
-                    payload = {"loi": f"tham số không đúng: {exc}"}
-                    ok, err = False, str(exc)
-
+            payload, ok, err = execute_call(call, tools)
+            if ok:
+                _collect_citations(payload, citations)
             steps.append(Step(index, "tool", call.name, call.arguments, ok, err,
                               int((time.monotonic() - started) * 1000)))
             messages.append(Message("tool", json.dumps(payload, ensure_ascii=False),
