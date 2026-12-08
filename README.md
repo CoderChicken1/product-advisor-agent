@@ -10,7 +10,7 @@ truy hồi tài liệu kỹ thuật, trả lời kèm trích dẫn nguồn.
 ```bash
 make install            # tạo .venv, cài phụ thuộc
 make data               # sinh 400 SKU + 45 tài liệu + eval set
-make test               # 78 test, ~0,1s
+make test               # 91 test, ~0,1s
 make chat ARGS=--fake   # chạy thử agent, KHÔNG cần API key
 make eval               # bảng truy hồi
 make routing            # bảng chọn công cụ
@@ -59,6 +59,8 @@ mọi retriever đều đạt điểm tuyệt đối thì không đo được g�
                                          │
                               Catalog 400 SKU · 450 chunk
 ```
+
+> Endpoint `/chat` trong sơ đồ **chưa làm**: hiện chạy agent qua `make chat`. FastAPI mới có `/` và `/health`.
 
 Graph **chỉ có hai node**, và có một test khoá con số đó lại
 (`test_chi_co_hai_node`). Graph phức tạp không làm agent thông minh hơn, chỉ làm
@@ -332,7 +334,7 @@ src/app/
   retrieval/  lexical.py (BM25) · chunking.py · manual_search.py (thu hẹp phạm vi)
   llm/        anthropic_model.py (retry · fallback · ngân sách thời gian)
 evals/        questions.py · metrics.py · run.py · run_routing.py · dataset/ · reports/
-tests/        78 test
+tests/        91 test
 scripts/      gen_catalog.py · gen_manuals.py · build_evalset.py · chat.py
 ```
 
@@ -357,4 +359,4 @@ Repo này khác ở ba điểm, đều là những chỗ template bỏ trống:
 |---|---|---|
 | Tầng truy hồi | không có | BM25 + thu hẹp phạm vi, có đo |
 | Đánh giá | LLM chấm trace ngẫu nhiên từ Langfuse (không có đáp án đúng ⇒ không thể so baseline → sau) | 82 câu có ground truth, báo cáo kèm `git_rev` |
-| Test | không có thư mục `tests/` | 78 test, gồm test đối chiếu hai lớp điều phối |
+| Test | không có thư mục `tests/` | 91 test, gồm test đối chiếu hai lớp điều phối |

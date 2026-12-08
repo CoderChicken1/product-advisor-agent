@@ -11,7 +11,7 @@ logging.basicConfig(level=settings.log_level)
 
 app = FastAPI(
     title="Product Advisor Agent",
-    description="Agent tu van san pham dien may - LangGraph + hybrid RAG",
+    description="Agent tu van san pham dien may - LangGraph + RAG (BM25)",
     version="0.1.0",
 )
 
